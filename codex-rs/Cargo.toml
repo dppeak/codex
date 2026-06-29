@@ -279,6 +279,10 @@ axum = { version = "0.8", default-features = false }
 base64 = "0.22.1"
 bm25 = "2.3.2"
 bytes = "1.10.1"
+# `static` makes bzip2-sys compile its bundled libbz2 in instead of dynamically
+# linking the system /usr/lib/libbz2.dylib (a non-public lib on macOS that gets
+# App Store builds rejected under Guideline 2.5.1). See issue #28402.
+bzip2 = { version = "0.5", features = ["static"] }
 chardetng = "0.1.17"
 chrono = "0.4.43"
 clap = "4"
@@ -457,6 +461,10 @@ which = "8"
 whoami = "1.6.1"
 wildmatch = "2.6.1"
 winapi-util = "0.1.11"
+# `static` makes lzma-sys compile its bundled liblzma in instead of dynamically
+# linking the system /usr/lib/liblzma.dylib (companion to the bzip2 entry above;
+# both are non-public on macOS — App Store Guideline 2.5.1, issue #28402).
+xz2 = { version = "0.1", features = ["static"] }
 zip = "2.4.2"
 zstd = "0.13"
 

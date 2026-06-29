@@ -48,6 +48,12 @@ tokio = { workspace = true, features = ["fs", "macros", "rt", "time"] }
 toml = { workspace = true }
 tracing = { workspace = true }
 url = { workspace = true }
+# bzip2/xz2 are pulled transitively by `zip`; declaring them here with their
+# `static` feature (set in [workspace.dependencies]) forces bzip2-sys/lzma-sys to
+# link statically instead of against the non-public macOS system dylibs that get
+# App Store builds rejected (Guideline 2.5.1). See issue #28402.
+bzip2 = { workspace = true }
+xz2 = { workspace = true }
 zip = { workspace = true }
 
 [dev-dependencies]

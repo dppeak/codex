@@ -38,6 +38,10 @@ shlex = { workspace = true }
 tokio = { workspace = true, features = ["fs", "macros", "rt"] }
 toml = { workspace = true }
 tracing = { workspace = true }
+# Force static bzip2/lzma linkage for the zip-pulled C libs (App Store 2.5.1 —
+# see issue #28402 and the [workspace.dependencies] notes).
+bzip2 = { workspace = true }
+xz2 = { workspace = true }
 zip = { workspace = true }
 
 [dev-dependencies]
